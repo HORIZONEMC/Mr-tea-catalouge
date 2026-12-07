@@ -1,38 +1,466 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="YiPNgKvbXe9gUlW84DJGl8BID0UhW6O4Q2F5Z6iNWkE" />
-  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0712">
-<title>Welcome to MR. TEA</title>
+<meta name="description" content="MR. TEA - Discover premium tea powders, traditional Karha, ginger, lemon and masala blends.">
+<meta name="theme-color" content="#100c08">
+<meta name="google-site-verification" content="YiPNgKvbXe9gUlW84DJGl8BID0UhW6O4Q2F5Z6iNWkE">
+<title>MR. TEA | Premium Tea & Karha</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 40%,#321348 0,#130b1d 45%,#08060c 100%);color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
-main{text-align:center;padding:24px;width:min(100%,650px)}
-.brand{font-size:clamp(42px,12vw,76px);font-weight:900;letter-spacing:-3px}
-.brand span{color:#f5c451}
-.subtitle{color:#d5c6e3;letter-spacing:3px;font-size:clamp(12px,3vw,16px);margin-top:12px}
-.word{display:flex;justify-content:center;gap:clamp(3px,1.5vw,12px);margin:42px 0 22px}
-.letter{font-size:clamp(34px,10vw,64px);font-weight:900;color:#f5c451;opacity:0;transform:translateY(22px) scale(.8);animation:reveal .55s ease forwards;text-shadow:0 0 22px #a64dff88}
-.letter:nth-child(1){animation-delay:.3s}.letter:nth-child(2){animation-delay:.65s}.letter:nth-child(3){animation-delay:1s}.letter:nth-child(4){animation-delay:1.35s}.letter:nth-child(5){animation-delay:1.7s}.letter:nth-child(6){animation-delay:2.05s}.letter:nth-child(7){animation-delay:2.4s}
-.message{color:#d5c6e3;line-height:1.7;max-width:440px;margin:0 auto;opacity:0;animation:fadein .8s ease 3.1s forwards}
-button{margin-top:28px;padding:14px 28px;border:0;border-radius:28px;background:#f5c451;color:#160d20;font-weight:800;font-size:15px;cursor:pointer;opacity:0;animation:fadein .8s ease 3.7s forwards}
-button:active{transform:scale(.97)}
-@keyframes reveal{to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes fadein{to{opacity:1}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#0c0b09;color:#fff}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:root{--gold:#e6b85d;--brown:#25180d;--muted:#c2b7a5}
+a{color:inherit;text-decoration:none}
+
+/* INTRO */
+#intro{
+position:fixed;inset:0;z-index:1000;
+display:flex;align-items:center;justify-content:center;
+text-align:center;padding:25px;
+background:radial-gradient(ellipse at center,#4a2c12,#100b07 65%,#050505);
+}
+.intro-box{animation:appear 1.2s ease}
+.intro-logo{
+font-size:clamp(45px,10vw,78px);
+letter-spacing:9px;color:var(--gold);
+text-shadow:0 0 30px #b77b2b;
+animation:glow 2s infinite alternate;
+}
+.intro-sub{letter-spacing:5px;margin:18px 0;color:#fff}
+.intro-desc{color:#d4c2a2;line-height:1.8}
+.continue{
+margin-top:30px;padding:15px 38px;border-radius:30px;
+background:linear-gradient(120deg,#f2d18a,#c18a36);
+border:0;font-weight:bold;letter-spacing:2px;color:#211508;
+}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{from{text-shadow:0 0 8px #a66c23}to{text-shadow:0 0 30px #e7b653}}
+#site{display:none}
+
+/* HEADER */
+header{
+position:sticky;top:0;z-index:100;
+background:#100d09;border-bottom:1px solid #59401e;
+padding:15px 5%;display:flex;align-items:center;
+justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:27px;letter-spacing:4px;color:var(--gold);font-weight:900}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav a:hover{color:var(--gold)}
+.cart-top{background:var(--gold);color:#1b1207;padding:10px 15px;border-radius:25px;font-weight:bold}
+
+/* HERO */
+.hero{
+min-height:330px;padding:65px 7%;
+display:flex;flex-direction:column;justify-content:center;
+background:linear-gradient(90deg,#160e08,#251609 55%,#0c0b09);
+border-bottom:1px solid #493318;
+}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:17px 0;color:#f0d49b}
+.hero p{max-width:600px;line-height:1.8;color:#d0c2ad}
+.hero button{width:max-content}
+
+/* GENERAL */
+.section{padding:40px 5%}
+.section-heading{margin-bottom:22px}
+.section-heading small{color:var(--gold);letter-spacing:3px}
+.section-heading h2{font-size:29px;margin-top:8px}
+.section-heading p{color:var(--muted);margin-top:9px;line-height:1.6}
+.search-area{display:flex;gap:10px;margin:20px 0}
+.search-area input{
+width:100%;padding:14px;background:#1b1813;
+border:1px solid #51432f;border-radius:9px;color:white;
+}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 0 20px}
+.categories button{
+white-space:nowrap;background:#211d17;color:#fff;
+border:1px solid #51432f;border-radius:25px;padding:11px 18px;
+}
+.categories button.active{background:var(--gold);color:#171008}
+
+/* HORIZONTAL PRODUCTS */
+.product-row{
+display:flex;gap:17px;overflow-x:auto;
+padding:8px 2px 22px;scroll-snap-type:x mandatory;
+scrollbar-width:thin;scrollbar-color:#a77a36 #17120c;
+}
+.product{
+flex:0 0 245px;background:#191612;
+border:1px solid #493a27;border-radius:13px;
+overflow:hidden;scroll-snap-align:start;
+transition:transform .2s,border-color .2s;
+}
+.product:hover{transform:translateY(-4px);border-color:var(--gold)}
+.product img{width:100%;height:165px;object-fit:cover;background:#29221a}
+.product-info{padding:15px}
+.product-tag{color:var(--gold);font-size:11px;letter-spacing:2px}
+.product h3{font-size:17px;margin:9px 0}
+.product p{color:#bdb4a6;font-size:13px;line-height:1.5;min-height:40px}
+.price{font-size:21px;color:var(--gold);font-weight:bold;margin:13px 0}
+.add{
+width:100%;padding:12px;border:0;border-radius:7px;
+background:var(--gold);color:#211608;font-weight:bold;
+}
+.add:hover,.continue:hover{filter:brightness(1.1)}
+.empty{color:#c6bba9;padding:20px}
+
+/* CART */
+.cart-box{
+background:#191612;border:1px solid #574326;
+border-radius:14px;padding:22px;
+}
+.cart-box h2{color:var(--gold);margin-bottom:15px}
+.cart-line{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:13px 0;border-bottom:1px solid #393127;
+}
+.cart-name{font-weight:bold}
+.cart-line small{display:block;color:#bdb4a6;margin-top:5px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{
+width:28px;height:28px;border-radius:6px;
+background:#3b2c19;color:#fff;border:1px solid #80602e;
+}
+.remove{background:#73332c!important}
+.total{font-size:24px;color:var(--gold);margin:20px 0}
+.customer-form{display:grid;gap:12px;margin-top:20px}
+.customer-form input,.customer-form textarea{
+padding:13px;background:#0f0e0b;color:white;
+border:1px solid #51432f;border-radius:8px;width:100%;
+}
+.customer-form textarea{min-height:75px;resize:vertical}
+.whatsapp{
+width:100%;padding:15px;background:#25d366;color:#06220e;
+border:0;border-radius:9px;font-weight:bold;
+}
+
+/* ABOUT + CONTACT */
+.about{
+background:linear-gradient(120deg,#211609,#12100d);
+border-top:1px solid #493318;border-bottom:1px solid #493318;
+}
+.about-card{max-width:750px;line-height:1.9;color:#d5c8b3}
+.owner{font-size:25px;color:var(--gold);margin:15px 0}
+.contact-grid{display:flex;gap:15px;flex-wrap:wrap}
+.contact-card{
+flex:1;min-width:220px;background:#191612;
+border:1px solid #493a27;padding:20px;border-radius:12px;
+}
+.contact-card h3{color:var(--gold);margin-bottom:10px}
+.contact-card p{color:#d2c7b5;line-height:1.8}
+.contact-card a{color:var(--gold);font-weight:bold}
+
+footer{text-align:center;padding:30px 15px;background:#090806;color:#a99f90;line-height:2}
+footer strong{color:var(--gold)}
+@media(max-width:600px){
+header{padding:13px 4%}
+.logo{font-size:23px}
+nav{gap:12px;font-size:12px}
+.hero{min-height:290px;padding:45px 6%}
+.product{flex-basis:225px}
+.section{padding:32px 4%}
+.cart-line{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
-<main>
-  <div class="brand">MR. <span>TEA</span></div>
-  <div class="subtitle">A NEW WAY TO ENJOY EVERY SIP</div>
-  <div class="word" aria-label="WELCOME">
-    <span class="letter">W</span><span class="letter">E</span><span class="letter">L</span><span class="letter">C</span><span class="letter">O</span><span class="letter">M</span><span class="letter">E</span>
+
+<!-- WELCOME INTRO -->
+<div id="intro">
+ <div class="intro-box">
+  <div class="intro-logo">MR. TEA</div>
+  <h2 class="intro-sub">WELCOME</h2>
+  <p class="intro-desc">
+   A NEW WAY TO ENJOY EVERY SIP<br>
+   Discover the taste of premium tea and traditional Karha.
+  </p>
+  <button class="continue" onclick="continueToShop()">CONTINUE →</button>
+ </div>
+</div>
+
+<div id="site">
+
+<header>
+ <div class="logo">MR. TEA</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <a class="cart-top" href="#cart">CART 🛒 <span id="cartCount">0</span></a>
+</header>
+
+<section class="hero" id="home">
+ <small>THE TASTE OF TRADITION</small>
+ <h1>Every Sip Tells a Story.</h1>
+ <p>
+  Welcome to MR. TEA, where flavour meets tradition.
+  Explore our collection of tea powders, refreshing lemon blends,
+  aromatic ginger and masala flavours, and traditional Karha.
+  Find your favourite cup and enjoy every moment.
+ </p>
+ <button class="continue" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">
+  EXPLORE COLLECTION
+ </button>
+</section>
+
+<!-- CATALOGUE -->
+<section class="section" id="catalogue">
+ <div class="section-heading">
+  <small>OUR COLLECTION</small>
+  <h2>Explore Our Products</h2>
+  <p>Find your favourite flavour from our collection.</p>
+ </div>
+
+ <div class="search-area">
+  <input id="search" type="search" placeholder="Search Tea, Karha, Ginger, Lemon..." oninput="renderProducts()">
+ </div>
+
+ <div class="categories" id="categories">
+  <button class="active" onclick="setCategory('All',this)">All Products</button>
+  <button onclick="setCategory('Tea Powder',this)">Tea Powder</button>
+  <button onclick="setCategory('Masala Tea',this)">Masala Tea</button>
+  <button onclick="setCategory('Ginger Tea',this)">Ginger Tea</button>
+  <button onclick="setCategory('Lemon Tea',this)">Lemon Tea</button>
+  <button onclick="setCategory('Traditional Karha',this)">Traditional Karha</button>
+  <button onclick="setCategory('Herbal Karha',this)">Herbal Karha</button>
+ </div>
+
+ <div class="product-row" id="products"></div>
+</section>
+
+<!-- CART -->
+<section class="section" id="cart">
+ <div class="section-heading">
+  <small>YOUR SELECTION</small>
+  <h2>Shopping Cart 🛒</h2>
+  <p>Review your products and send your order directly to WhatsApp.</p>
+ </div>
+
+ <div class="cart-box">
+  <h2>Order Summary</h2>
+  <div id="cartItems">Your cart is empty.</div>
+  <div class="total" id="total">Total: ₹0</div>
+
+  <div class="customer-form">
+   <input id="customerName" placeholder="Your full name" autocomplete="name">
+   <input id="customerPhone" type="tel" placeholder="Your phone number" autocomplete="tel">
+   <textarea id="customerAddress" placeholder="Your delivery address"></textarea>
+   <textarea id="customerNote" placeholder="Special instructions (optional)"></textarea>
+   <button class="whatsapp" onclick="orderCart()">ORDER ON WHATSAPP</button>
   </div>
-  <p class="message">Welcome to the world of MR. TEA — discover our tea blends and traditional Karha collection.</p>
-  <button onclick="window.location.href='catalogue.html'">CONTINUE →</button>
-</main>
+ </div>
+</section>
+
+<!-- ABOUT OWNER -->
+<section class="section about" id="about">
+ <div class="section-heading">
+  <small>OUR STORY</small>
+  <h2>About MR. TEA</h2>
+ </div>
+ <div class="about-card">
+  <p>
+   MR. TEA is built around a simple idea: every cup should bring
+   flavour, warmth and happiness. Our collection brings together
+   tea powder, refreshing blends and traditional Karha varieties.
+   We aim to make discovering your favourite taste simple and enjoyable.
+  </p>
+  <div class="owner">Meet the Owner — Anandi</div>
+  <p>
+   Anandi is the owner of MR. TEA, from Bihar.
+   With a passion for tea and traditional flavours, the vision is
+   to bring a memorable tea experience to every customer.
+   Thank you for being a part of the MR. TEA journey.
+  </p>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+ <div class="section-heading">
+  <small>GET IN TOUCH</small>
+  <h2>Contact MR. TEA</h2>
+  <p>For orders and enquiries, contact us directly.</p>
+ </div>
+
+ <div class="contact-grid">
+  <div class="contact-card">
+   <h3>Phone</h3>
+   <p>Call us for enquiries.</p>
+   <a href="tel:8603335436">8603335436</a>
+  </div>
+  <div class="contact-card">
+   <h3>WhatsApp</h3>
+   <p>Place your order or ask a question.</p>
+   <a href="https://wa.me/919311843756" target="_blank" rel="noopener">9311843756</a>
+  </div>
+  <div class="contact-card">
+   <h3>Our Brand</h3>
+   <p>MR. TEA<br>Premium Tea & Traditional Karha</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <strong>MR. TEA</strong><br>
+ Premium Tea & Traditional Karha Collection<br>
+ © 2026 MR. TEA. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+const products = [
+ {name:"Assam Premium Tea Powder",category:"Tea Powder",price:199,desc:"A rich and classic tea experience.",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {name:"Strong CTC Tea Powder",category:"Tea Powder",price:179,desc:"A bold everyday tea blend.",image:"https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600"},
+ {name:"Darjeeling Tea Powder",category:"Tea Powder",price:299,desc:"A delicate and aromatic tea selection.",image:"https://images.unsplash.com/photo-1563911892437-1feda0179e1b?w=600"},
+ {name:"Premium Family Tea",category:"Tea Powder",price:249,desc:"A comforting tea for everyday moments.",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+ {name:"Classic Masala Tea",category:"Masala Tea",price:189,desc:"A fragrant blend of traditional spices.",image:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600"},
+ {name:"Royal Masala Tea",category:"Masala Tea",price:249,desc:"A special aromatic masala experience.",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {name:"Ginger Tea Blend",category:"Ginger Tea",price:179,desc:"A warm ginger-inspired tea blend.",image:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600"},
+ {name:"Strong Ginger Tea",category:"Ginger Tea",price:219,desc:"A bold tea with ginger flavour.",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+ {name:"Classic Lemon Tea",category:"Lemon Tea",price:159,desc:"A refreshing lemon-inspired blend.",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+ {name:"Honey Lemon Tea",category:"Lemon Tea",price:199,desc:"A sweet and citrus-inspired flavour.",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {name:"Traditional Masala Karha",category:"Traditional Karha",price:199,desc:"Inspired by traditional Indian spices.",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {name:"Ginger Karha",category:"Traditional Karha",price:179,desc:"A traditional ginger-inspired blend.",image:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600"},
+ {name:"Lemon Karha",category:"Traditional Karha",price:189,desc:"A lemon-inspired traditional flavour.",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"},
+ {name:"Premium Herbal Karha",category:"Herbal Karha",price:299,desc:"A fragrant herbal-inspired blend.",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600"},
+ {name:"Tulsi Herbal Karha",category:"Herbal Karha",price:219,desc:"A traditional tulsi-inspired blend.",image:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600"},
+ {name:"Special Immunity Karha",category:"Herbal Karha",price:249,desc:"A selection of traditional herbal flavours.",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600"}
+];
+
+let selectedCategory="All";
+let cart={};
+
+function continueToShop(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("site").style.display="block";
+ renderProducts();
+}
+
+function setCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.map((p,i)=>({...p,id:i})).filter(p=>
+ (selectedCategory==="All"||p.category===selectedCategory)&&
+ (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
+ );
+
+ document.getElementById("products").innerHTML=filtered.length?
+ filtered.map(p=>`
+ <article class="product">
+  <img src="${p.image}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <div class="product-tag">${p.category.toUpperCase()}</div>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="price">₹${p.price}</div>
+   <button class="add" onclick="addCart(${p.id})">ADD TO CART +</button>
+  </div>
+ </article>`).join(""):'<p class="empty">No products found.</p>';
+}
+
+function addCart(id){
+ cart[id]=(cart[id]||0)+1;
+ renderCart();
+}
+
+function changeQty(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0)delete cart[id];
+ renderCart();
+}
+
+function renderCart(){
+ const ids=Object.keys(cart);
+ let count=0,total=0;
+ ids.forEach(id=>{
+ count+=cart[id];
+ total+=products[id].price*cart[id];
+ });
+
+ document.getElementById("cartCount").innerText=count;
+ document.getElementById("total").innerText="Total: ₹"+total;
+
+ document.getElementById("cartItems").innerHTML=ids.length?
+ ids.map(id=>{
+ const p=products[id],qty=cart[id];
+ return `<div class="cart-line">
+  <div>
+   <div class="cart-name">${p.name}</div>
+   <small>₹${p.price} × ${qty} = ₹${p.price*qty}</small>
+  </div>
+  <div class="qty">
+   <button onclick="changeQty(${id},-1)">−</button>
+   <b>${qty}</b>
+   <button onclick="changeQty(${id},1)">+</button>
+   <button class="remove" onclick="changeQty(${id},-${qty})">×</button>
+  </div>
+ </div>`;
+ }).join(""):'Your cart is empty.';
+}
+
+function orderCart(){
+ const ids=Object.keys(cart);
+ if(!ids.length){
+  alert("Please add products to your cart first.");
+  return;
+ }
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+
+ if(!name||!phone||!address){
+  alert("Please enter your name, phone number and delivery address.");
+  return;
+ }
+
+ const total=ids.reduce((sum,id)=>sum+products[id].price*cart[id],0);
+
+ let message="HELLO MR. TEA! I WANT TO PLACE AN ORDER.\n\n";
+ message+="CUSTOMER DETAILS\n";
+ message+="Name: "+name+"\n";
+ message+="Phone: "+phone+"\n";
+ message+="Address: "+address+"\n\n";
+ message+="ORDER DETAILS\n";
+
+ ids.forEach(id=>{
+ const p=products[id];
+ message+=p.name+"\n";
+ message+="Quantity: "+cart[id]+"\n";
+ message+="Price: Rs. "+p.price+" each\n";
+ message+="Subtotal: Rs. "+(p.price*cart[id])+"\n\n";
+ });
+
+ message+="TOTAL: Rs. "+total+"\n";
+ if(note)message+="Special Instructions: "+note+"\n";
+ message+="\nThank you!";
+
+ const whatsappURL="https://wa.me/919311843756?text="+encodeURIComponent(message);
+ window.location.href=whatsappURL;
+}
+
+renderProducts();
+renderCart();
+</script>
+
 </body>
-</html>
+  </html>
+    
